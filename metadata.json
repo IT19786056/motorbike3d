@@ -1,0 +1,6 @@
+{
+  "name": "Twin Cycles Engine Showcase",
+  "description": "An interactive 3D motorcycle engine showcase with dynamic product carousel and micro-animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
