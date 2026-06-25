@@ -11,7 +11,7 @@ export default function VideoModal({ isOpen, onClose, accentColor }: VideoModalP
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl animate-fade-in">
+    <div data-lenis-prevent className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl animate-fade-in">
       <div className="relative w-full max-w-4xl rounded-2xl border border-white/10 bg-black overflow-hidden box-shadow-xl">
         {/* Header bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 bg-zinc-950">

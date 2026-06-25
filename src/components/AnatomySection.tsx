@@ -21,7 +21,7 @@ export default function AnatomySection({ product, scrollProgress, onOpenBlueprin
   return (
     <section
       id="anatomy"
-      className="relative min-h-screen lg:min-h-[150vh] w-full flex flex-col justify-center px-5 sm:px-8 py-20 md:py-24 select-none z-20 pointer-events-none md:pointer-events-auto bg-black"
+      className="relative min-h-screen lg:min-h-[150vh] w-full flex flex-col justify-center px-5 sm:px-8 py-20 md:py-24 select-none z-20 bg-black"
     >
       {/* Background vignette divider */}
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black via-zinc-950/40 to-transparent pointer-events-none" />
@@ -30,7 +30,7 @@ export default function AnatomySection({ product, scrollProgress, onOpenBlueprin
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
         
         {/* Left Side: Structural callouts for the top and base of the V-Twin */}
-        <div className="lg:col-span-4 space-y-12 flex flex-col justify-end h-full">
+        <div className="lg:col-span-4 space-y-12 flex flex-col lg:justify-end lg:h-full">
           {/* Header Title */}
           <div className="space-y-4">
             <div className="space-y-2">

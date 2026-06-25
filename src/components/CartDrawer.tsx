@@ -34,7 +34,7 @@ export default function CartDrawer({
   return (
     // z-[55] keeps the drawer above the decorative accent frame bars (z-50),
     // and the panel is inset so it sits neatly inside the framed page area.
-    <div className="fixed inset-0 z-[55]">
+    <div data-lenis-prevent className="fixed inset-0 z-[55]">
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
 

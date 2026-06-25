@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 import Header from "./components/Header.tsx";
 import HeroSection from "./components/HeroSection.tsx";
 import AnatomySection from "./components/AnatomySection.tsx";
@@ -61,6 +62,31 @@ export default function App() {
 
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  // Lenis smooth scroll. We drive it off the GSAP ticker (instead of its own rAF)
+  // so the scroll-scrubbed engine choreography stays perfectly in sync, and feed
+  // every Lenis scroll into ScrollTrigger.update. Disabled for reduced-motion users.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      anchors: true, // smooth-scroll the header's #section nav links
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+    };
   }, []);
 
   // Scroll listener for calculating exploded scroll trigger and section indices

@@ -21,16 +21,16 @@ export default function Header({ currentProduct, cartCount, onOpenCart, activeSe
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-4 md:top-6 lg:top-8 left-4 md:left-6 lg:left-8 right-4 md:right-6 lg:right-8 z-40 px-5 md:px-12 pt-7 md:pt-8 pb-5 md:pb-6 flex items-center justify-between bg-black/40 backdrop-blur-md rounded-t-[20px] md:rounded-t-[32px] border-b border-white/[0.03]">
+    <header className="fixed top-4 md:top-6 lg:top-8 left-4 md:left-6 lg:left-8 right-4 md:right-6 lg:right-8 z-40 px-4 sm:px-5 md:px-12 pt-7 md:pt-8 pb-5 md:pb-6 flex items-center justify-between gap-2 bg-black/40 backdrop-blur-md rounded-t-[20px] md:rounded-t-[32px] border-b border-white/[0.03]">
       {/* Logo Group */}
-      <div className="flex items-center gap-3 select-none">
+      <div className="flex items-center gap-2 sm:gap-3 select-none min-w-0">
         {/* Artistic minimalist piston cylinder icon from design theme */}
-        <div className="w-8 h-8 rounded-full border-2 border-white flex flex-col justify-center items-center gap-1">
+        <div className="w-8 h-8 shrink-0 rounded-full border-2 border-white flex flex-col justify-center items-center gap-1">
           <div className="w-4 h-[2px] bg-white"></div>
           <div className="w-4 h-[2px] bg-white"></div>
           <div className="w-4 h-[2px] bg-white"></div>
         </div>
-        <span className="font-bold text-lg tracking-widest text-white">TWIN CYCLES</span>
+        <span className="font-bold text-base sm:text-lg tracking-wider sm:tracking-widest text-white truncate">TWIN CYCLES</span>
       </div>
 
       {/* Navigation (Centered) - Small Caps, regular weight, transitioning to active product's accent color */}
@@ -57,15 +57,15 @@ export default function Header({ currentProduct, cartCount, onOpenCart, activeSe
       </nav>
 
       {/* Action Bar (Right side) */}
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-2 sm:gap-4 lg:gap-6 shrink-0">
         {/* Living Indicator */}
         <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10">
           <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-ping" />
           <span className="font-mono text-[9px] text-white/60 uppercase tracking-widest">SERVER FEED: ACTIVE</span>
         </div>
 
-        {/* User Button */}
-        <button className="text-white/70 hover:text-white transition-transform duration-300 hover:scale-110 p-2 relative group">
+        {/* User Button (hidden on the most cramped phones so cart + menu always fit) */}
+        <button className="hidden min-[420px]:block text-white/70 hover:text-white transition-transform duration-300 hover:scale-110 p-2 relative group">
           <User size={18} />
           <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity" />
         </button>

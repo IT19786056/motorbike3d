@@ -26,7 +26,7 @@ export default function InquirySection({ product, onChangeProduct }: InquirySect
   };
 
   return (
-    <section id="inquiry" className="relative w-full py-24 select-none px-8 bg-black">
+    <section id="inquiry" className="relative w-full py-20 md:py-24 select-none px-5 sm:px-8 bg-black">
       <div className="max-w-4xl mx-auto w-full relative z-10 space-y-12">
         
         {/* Title Block */}

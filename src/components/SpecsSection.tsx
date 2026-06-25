@@ -76,7 +76,7 @@ export default function SpecsSection({ product }: SpecsSectionProps) {
   }, [hoveredRpm, dynoCatalogData, product]);
 
   return (
-    <section id="specs" className="relative w-full py-24 select-none px-8 bg-zinc-950">
+    <section id="specs" className="relative w-full py-20 md:py-24 select-none px-5 sm:px-8 bg-zinc-950">
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative z-10">
         
         {/* Left Side: Technical Specifications Metadata */}
@@ -146,13 +146,13 @@ export default function SpecsSection({ product }: SpecsSectionProps) {
           </div>
 
           {/* Dynamometer interactive values */}
-          <div className="grid grid-cols-3 gap-4 p-4 rounded-xl bg-zinc-950 border border-white/5">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 p-3 sm:p-4 rounded-xl bg-zinc-950 border border-white/5">
             <div className="space-y-1">
               <div className="flex items-center gap-1.5">
                 <Gauge size={12} className="text-white/40" />
                 <span className="font-mono text-[9px] text-white/40 uppercase tracking-wide">ENGINE RPM</span>
               </div>
-              <p className="font-mono font-bold text-lg text-white">
+              <p className="font-mono font-bold text-base sm:text-lg text-white">
                 {currentStat.rpm.toLocaleString()} <span className="text-xs font-normal opacity-40">RPM</span>
               </p>
             </div>
@@ -161,7 +161,7 @@ export default function SpecsSection({ product }: SpecsSectionProps) {
                 <Zap size={12} className="text-white/40" />
                 <span className="font-mono text-[9px] text-white/40 uppercase tracking-wide">HORSEPOWER</span>
               </div>
-              <p className="font-mono font-bold text-lg" style={{ color: product.accentColor }}>
+              <p className="font-mono font-bold text-base sm:text-lg" style={{ color: product.accentColor }}>
                 {currentStat.horsepower} <span className="text-xs font-normal opacity-40">BHP</span>
               </p>
             </div>
@@ -170,7 +170,7 @@ export default function SpecsSection({ product }: SpecsSectionProps) {
                 <TrendingUp size={12} className="text-white/40" />
                 <span className="font-mono text-[9px] text-white/40 uppercase tracking-wide">NET TORQUE</span>
               </div>
-              <p className="font-mono font-bold text-lg text-emerald-400">
+              <p className="font-mono font-bold text-base sm:text-lg text-emerald-400">
                 {currentStat.torque} <span className="text-xs font-normal opacity-40">LB-FT</span>
               </p>
             </div>

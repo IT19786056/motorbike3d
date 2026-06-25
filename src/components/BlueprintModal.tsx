@@ -134,7 +134,7 @@ export default function BlueprintModal({ isOpen, onClose, product }: BlueprintMo
   const currentComp = keyComponents.find(c => c.id === selectedComp) || keyComponents[0];
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-8 lg:p-12 overflow-y-auto">
+    <div data-lenis-prevent className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-8 lg:p-12 overflow-y-auto">
       {/* Decorative Technical Grid Background mapping the vibe */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
       <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-blue-500/5 rounded-full filter blur-[120px] pointer-events-none" />
@@ -144,7 +144,7 @@ export default function BlueprintModal({ isOpen, onClose, product }: BlueprintMo
       />
 
       {/* Main Engineering Interface */}
-      <div className="relative bg-[#0d0f14] border border-white/10 w-full max-w-6xl rounded-3xl overflow-hidden shadow-[0_35px_60px_-15px_rgba(0,0,0,0.9)] flex flex-col h-[90vh] max-h-[850px] z-10">
+      <div className="relative bg-[#0d0f14] border border-white/10 w-full max-w-6xl rounded-3xl overflow-hidden shadow-[0_35px_60px_-15px_rgba(0,0,0,0.9)] flex flex-col h-[88vh] max-h-[850px] z-10">
         
         {/* Header Bar */}
         <div className="flex items-center justify-between border-b border-white/10 px-6 py-4 bg-black/40">
@@ -174,7 +174,7 @@ export default function BlueprintModal({ isOpen, onClose, product }: BlueprintMo
         </div>
 
         {/* Content Area split left (Interactive Diagram) / right (Controls & Technical Data) */}
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-y-auto lg:overflow-hidden">
           
           {/* Left Column: Interactive Diagram Display (7 cols) */}
           <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col bg-[#08090d] relative p-6 justify-center">

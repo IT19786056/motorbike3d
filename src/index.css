@@ -16,6 +16,22 @@ body {
   padding: 0;
 }
 
+/* Lenis smooth scroll (manual rules — we intentionally omit Lenis's
+   `iframe { pointer-events: none }` so the video modal stays interactive) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
 /* Custom radial background matching Artistic Flair */
 .vignette-backdrop {
   background: radial-gradient(circle at center, #121212 0%, #000000 100%);
