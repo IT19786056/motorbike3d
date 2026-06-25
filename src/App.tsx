@@ -340,7 +340,7 @@ export default function App() {
             beneath it stays clickable; it still reacts to the mouse via parallax) */}
       <div
         ref={engineOuterRef}
-        className="fixed left-1/2 -translate-x-1/2 top-0 w-full max-w-[1000px] h-[70vh] sm:h-[80vh] lg:h-[92vh] flex items-center justify-center z-30 pointer-events-none"
+        className="fixed left-1/2 -translate-x-1/2 top-0 w-full max-w-[1000px] h-[70vh] sm:h-[80vh] lg:h-[92vh] flex items-center justify-center z-10 lg:z-30 pointer-events-none"
       >
         <div ref={engineInnerRef} className="w-full h-full flex items-center justify-center">
           <div ref={engineFxRef} className="w-full h-full flex items-center justify-center">
@@ -475,7 +475,7 @@ export default function App() {
       {/* 5. GORGEOUS THICK SCREEN-EDGE FRAMES & REAL-TIME ACCENTED BORDERS (USER REQUESTED) */}
       {/* Top Frame Bar */}
       <div
-        className="fixed top-0 left-0 right-0 h-4 md:h-6 lg:h-8 z-50 pointer-events-none"
+        className="hidden md:block fixed top-0 left-0 right-0 h-4 md:h-6 lg:h-8 z-50 pointer-events-none"
         style={{
           backgroundColor: currentProduct.accentColor,
           transition: "background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -483,7 +483,7 @@ export default function App() {
       />
       {/* Bottom Frame Bar */}
       <div
-        className="fixed bottom-0 left-0 right-0 h-4 md:h-6 lg:h-8 z-50 pointer-events-none"
+        className="hidden md:block fixed bottom-0 left-0 right-0 h-4 md:h-6 lg:h-8 z-50 pointer-events-none"
         style={{
           backgroundColor: currentProduct.accentColor,
           transition: "background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -491,7 +491,7 @@ export default function App() {
       />
       {/* Left Frame Bar */}
       <div
-        className="fixed top-0 bottom-0 left-0 w-4 md:w-6 lg:w-8 z-50 pointer-events-none"
+        className="hidden md:block fixed top-0 bottom-0 left-0 w-4 md:w-6 lg:w-8 z-50 pointer-events-none"
         style={{
           backgroundColor: currentProduct.accentColor,
           transition: "background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -499,7 +499,7 @@ export default function App() {
       />
       {/* Right Frame Bar */}
       <div
-        className="fixed top-0 bottom-0 right-0 w-4 md:w-6 lg:w-8 z-50 pointer-events-none"
+        className="hidden md:block fixed top-0 bottom-0 right-0 w-4 md:w-6 lg:w-8 z-50 pointer-events-none"
         style={{
           backgroundColor: currentProduct.accentColor,
           transition: "background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -509,7 +509,7 @@ export default function App() {
       {/* Smooth Curved Outer Corner Masks to achieve a high-end rounded physical CRT-aesthetic */}
       {/* Top Left Corner overlay */}
       <div
-        className="fixed left-4 top-4 md:left-6 md:top-6 lg:left-8 lg:top-8 w-12 h-12 pointer-events-none z-50 rounded-tl-[32px]"
+        className="hidden md:block fixed left-4 top-4 md:left-6 md:top-6 lg:left-8 lg:top-8 w-12 h-12 pointer-events-none z-50 rounded-tl-[32px]"
         style={{
           boxShadow: `-32px -32px 0 32px ${currentProduct.accentColor}`,
           transition: "box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -517,7 +517,7 @@ export default function App() {
       />
       {/* Top Right Corner overlay */}
       <div
-        className="fixed right-4 top-4 md:right-6 md:top-6 lg:right-8 lg:top-8 w-12 h-12 pointer-events-none z-50 rounded-tr-[32px]"
+        className="hidden md:block fixed right-4 top-4 md:right-6 md:top-6 lg:right-8 lg:top-8 w-12 h-12 pointer-events-none z-50 rounded-tr-[32px]"
         style={{
           boxShadow: `32px -32px 0 32px ${currentProduct.accentColor}`,
           transition: "box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -525,7 +525,7 @@ export default function App() {
       />
       {/* Bottom Left Corner overlay */}
       <div
-        className="fixed left-4 bottom-4 md:left-6 md:bottom-6 lg:left-8 lg:bottom-8 w-12 h-12 pointer-events-none z-50 rounded-bl-[32px]"
+        className="hidden md:block fixed left-4 bottom-4 md:left-6 md:bottom-6 lg:left-8 lg:bottom-8 w-12 h-12 pointer-events-none z-50 rounded-bl-[32px]"
         style={{
           boxShadow: `-32px 32px 0 32px ${currentProduct.accentColor}`,
           transition: "box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -533,7 +533,7 @@ export default function App() {
       />
       {/* Bottom Right Corner overlay */}
       <div
-        className="fixed right-4 bottom-4 md:right-6 md:bottom-6 lg:right-8 lg:bottom-8 w-12 h-12 pointer-events-none z-50 rounded-br-[32px]"
+        className="hidden md:block fixed right-4 bottom-4 md:right-6 md:bottom-6 lg:right-8 lg:bottom-8 w-12 h-12 pointer-events-none z-50 rounded-br-[32px]"
         style={{
           boxShadow: `32px 32px 0 32px ${currentProduct.accentColor}`,
           transition: "box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1)",

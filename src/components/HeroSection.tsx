@@ -32,9 +32,16 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative w-full h-screen flex flex-col justify-between overflow-hidden vignette-backdrop"
+      className="relative w-full h-screen flex flex-col justify-between overflow-hidden"
       style={{ opacity: overlayOpacity }}
     >
+      {/* Background layers. Desktop keeps the opaque radial vignette (the engine
+          floats in front on lg+). On mobile the section is transparent so the
+          engine — rendered BEHIND the hero on small screens — shows through as a
+          backdrop, with a dim scrim to keep overlaid text legible. */}
+      <div aria-hidden className="absolute inset-0 hidden lg:block vignette-backdrop pointer-events-none" />
+      <div aria-hidden className="absolute inset-0 lg:hidden bg-black/45 pointer-events-none" />
+
       {/* 1. THE MASSIVE BACKGROUND ENVIRONMENTAL TYPOGRAPHY (PARALLAX ENHANCED) */}
       <div
         className="absolute inset-x-0 inset-y-0 flex items-center justify-center pointer-events-none z-0"
